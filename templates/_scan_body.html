@@ -1,0 +1,66 @@
+{# Shared by the live result page and the exported HTML report #}
+{% from "_macros.html" import badge %}
+<section class="card verdict-card {{ scan.verdict|lower }}">
+  <div class="gauge" style="--score: {{ scan.risk_score }}"><span>{{ scan.risk_score }}</span><small>/100</small></div>
+  <div>
+    <div class="muted small">{{ 'File' if scan.kind == 'file' else 'URL' }} scan #{{ scan.id }} · {{ scan.created_at.replace('T', ' ')[:19] }} UTC · {{ scan.duration_ms }} ms</div>
+    <h1 class="target">{{ scan.target }}</h1>
+    {{ badge(scan.verdict) }}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Why this verdict</h2>
+  {% if scan.reasons %}
+    <ol class="reasons">{% for r in scan.reasons %}<li>{{ r }}</li>{% endfor %}</ol>
+  {% else %}<p>No risk indicators were found.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>All findings</h2>
+  <table class="table">
+    <thead><tr><th>Check</th><th>Finding</th><th>Severity</th><th>Points</th></tr></thead>
+    <tbody>
+    {% for f in scan.findings %}
+      <tr><td class="mono small">{{ f.check }}</td><td>{{ f.reason }}</td>
+          <td><span class="sev {{ f.severity }}">{{ f.severity }}</span></td>
+          <td class="num">{{ '%+d'|format(f.points) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% set d = scan.details %}
+<section class="card">
+  <h2>Details</h2>
+  <table class="kv">
+  {% if scan.kind == 'file' %}
+    <tr><th>File name</th><td>{{ d.filename }}</td></tr>
+    <tr><th>Size</th><td>{{ '{:,}'.format(d.size_bytes) }} bytes</td></tr>
+    <tr><th>Detected type</th><td>{{ d.file_type.description }} <span class="mono small">({{ d.file_type.id }})</span></td></tr>
+    <tr><th>Claimed extension</th><td>.{{ d.claimed_extension or '(none)' }}</td></tr>
+    <tr><th>MD5</th><td class="mono">{{ d.hashes.md5 }}</td></tr>
+    <tr><th>SHA-1</th><td class="mono">{{ d.hashes.sha1 }}</td></tr>
+    <tr><th>SHA-256</th><td class="mono">{{ d.hashes.sha256 }}</td></tr>
+    <tr><th>Entropy</th><td>{{ d.entropy }} / 8</td></tr>
+    {% if d.pe and d.pe.valid %}
+      <tr><th>PE</th><td>{{ '64-bit' if d.pe.is_64bit else '32-bit' }} {{ 'DLL' if d.pe.is_dll else 'executable' }};
+        sections: {{ d.pe.sections|join(', ') }}; signature block: {{ 'yes' if d.pe.has_signature_block else 'no' }}</td></tr>
+    {% endif %}
+    {% if d.container %}<tr><th>Archive members</th><td>{{ d.container.members }}: {{ d.container.sample|join(', ') }}</td></tr>{% endif %}
+    {% if d.embedded_urls %}<tr><th>Embedded URLs</th><td class="mono small">{{ d.embedded_urls|join('\n') }}</td></tr>{% endif %}
+    <tr><th>YARA matches</th><td>{{ d.yara|map(attribute='rule')|join(', ') if d.yara else 'none' }}</td></tr>
+    {% if d.isolation %}<tr><th>Isolation</th><td>Stored as <span class="mono">{{ d.isolation.stored_as }}</span> (no extension, read-only);
+      deleted: <strong>{{ 'yes' if d.isolation.deleted else 'NO' }}</strong> at {{ d.isolation.deleted_at }}</td></tr>{% endif %}
+  {% else %}
+    <tr><th>Submitted</th><td class="mono">{{ d.submitted }}</td></tr>
+    {% if d.normalised %}<tr><th>Normalised</th><td class="mono">{{ d.normalised }}</td></tr>{% endif %}
+    {% if d.host %}<tr><th>Host</th><td>{{ d.host }}</td></tr>
+    <tr><th>Registered domain</th><td>{{ d.registered_domain }}</td></tr>
+    <tr><th>Scheme / port</th><td>{{ d.scheme }} / {{ d.port or 'default' }}</td></tr>
+    <tr><th>Length</th><td>{{ d.length }} characters, {{ d.query_params }} query parameter(s)</td></tr>{% endif %}
+    <tr><th>Redirect chain</th><td>{% if d.redirect_chain %}{{ d.redirect_chain|join(' → ') }}{% else %}Not fetched (safe offline mode){% endif %}</td></tr>
+  {% endif %}
+  {% if d.online %}<tr><th>Online intel</th><td class="mono small">{{ d.online }}</td></tr>{% endif %}
+  </table>
+</section>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import scan_table %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Scan history</h2>
+  <form class="filters" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search name, URL, hash, type or reason">
+    <select name="verdict">
+      <option value="">All verdicts</option>
+      {% for v in verdicts %}<option {{ 'selected' if v == verdict }}>{{ v }}</option>{% endfor %}
+    </select>
+    <select name="kind">
+      <option value="">Files and URLs</option>
+      <option value="file" {{ 'selected' if kind == 'file' }}>Files</option>
+      <option value="url" {{ 'selected' if kind == 'url' }}>URLs</option>
+    </select>
+    <button type="submit">Search</button>
+    <a class="btn ghost" href="{{ url_for('export_history', fmt='csv', q=q, verdict=verdict, kind=kind) }}">Export CSV</a>
+    <a class="btn ghost" href="{{ url_for('export_history', fmt='json', q=q, verdict=verdict, kind=kind) }}">Export JSON</a>
+  </form>
+  <p class="muted">{{ rows|length }} result(s)</p>
+  {{ scan_table(rows) }}
+</section>
+{% endblock %}

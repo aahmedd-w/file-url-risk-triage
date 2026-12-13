@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import scan_table %}
+{% block title %}Scan{% endblock %}
+{% block content %}
+<section class="stats">
+  <div class="stat"><div class="n">{{ stats.get('Total', 0) }}</div><div>Total scans</div></div>
+  <div class="stat clean"><div class="n">{{ stats.get('Clean', 0) }}</div><div>Clean</div></div>
+  <div class="stat suspicious"><div class="n">{{ stats.get('Suspicious', 0) }}</div><div>Suspicious</div></div>
+  <div class="stat malicious"><div class="n">{{ stats.get('Malicious', 0) }}</div><div>Malicious</div></div>
+</section>
+
+<section class="grid2">
+  <form class="card" method="post" action="{{ url_for('scan_file') }}" enctype="multipart/form-data">
+    <h2>Scan a file</h2>
+    <p class="muted">True type (magic bytes), hashes, signature, static indicators and YARA. Max {{ max_mb }} MB.</p>
+    <input type="file" name="file" required>
+    <button type="submit">Scan file</button>
+  </form>
+  <form class="card" method="post" action="{{ url_for('scan_url') }}">
+    <h2>Analyse a URL</h2>
+    <p class="muted">Structure, phishing and redirect patterns{{ ', threat-intel APIs' if mode.online else '' }} and the offline IOC feed.</p>
+    <input type="text" name="url" placeholder="https://example.com/login" required maxlength="4096">
+    <button type="submit">Analyse URL</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row"><h2>Recent scans</h2><a href="{{ url_for('history') }}">Full history →</a></div>
+  {{ scan_table(recent) }}
+</section>
+{% endblock %}

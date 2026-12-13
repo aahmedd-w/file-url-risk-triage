@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Scan #{{ scan.id }}{% endblock %}
+{% block content %}
+<div class="row actions">
+  <a href="{{ url_for('history') }}">← History</a>
+  <span>
+    <a class="btn ghost" href="{{ url_for('export_scan_html', scan_id=scan.id) }}">Export HTML report</a>
+    <a class="btn ghost" href="{{ url_for('export_scan_json', scan_id=scan.id) }}">Export JSON</a>
+  </span>
+</div>
+{% include "_scan_body.html" %}
+{% endblock %}

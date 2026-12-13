@@ -1,0 +1,9 @@
+# Offline URL IOC feed. Entries below are SYNTHETIC and use reserved test domains
+# (.example / .test / .invalid, RFC 2606) so nothing real is ever contacted.
+# Import a real URLhaus CSV dump with tools/import_feeds.py.
+url,host,threat,source
+http://malware-drop.example/payload/invoice.exe,,malware_download,CN5010 synthetic
+http://198.51.100.23/bins/loader.sh,,malware_download,CN5010 synthetic
+https://secure-paypa1-login.test/webscr/verify,,phishing,CN5010 synthetic
+,c2-beacon.invalid,botnet_cc,CN5010 synthetic
+,dropper-cdn.example,malware_download,CN5010 synthetic

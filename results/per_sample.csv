@@ -1,0 +1,44 @@
+kind,sample,label,system_verdict,baseline_verdict,risk_score,ms,top_reason
+file,meeting_notes.txt,Clean,Clean,Clean,0,13.17,
+file,logo.png,Clean,Clean,Clean,0,9.69,
+file,report.pdf,Clean,Clean,Clean,0,9.86,
+file,report.docx,Clean,Clean,Clean,0,13.0,
+file,budget.xlsx,Clean,Clean,Clean,0,14.64,
+file,hello.ps1,Clean,Clean,Clean,10,11.61,Executable or script content (PowerShell script)
+file,photos.zip,Clean,Clean,Clean,0,10.0,
+file,data.csv,Clean,Clean,Clean,0,8.74,
+file,signed_tool.exe,Clean,Clean,Clean,10,30.88,Executable or script content (Windows executable (MZ/PE))
+file,invoice.pdf,Suspicious,Suspicious,Clean,65,3.98,Extension spoofing: named '.pdf' but content is Windows executable (MZ/PE)
+file,holiday_photo.jpg.exe,Suspicious,Suspicious,Clean,45,3.78,Double extension '.jpg.exe' disguises an executable
+file,notes[RLO]txt.exe,Suspicious,Suspicious,Clean,60,3.14,Filename uses a right-to-left override character to hide its real extension
+file,auto_form.pdf,Suspicious,Suspicious,Clean,55,14.13,YARA rule PDF_AutoRun_JavaScript: PDF that runs JavaScript automatically when opened
+file,packed.exe,Suspicious,Suspicious,Clean,45,28.17,"Packer section names found: UPX0, UPX1"
+file,injector.dll,Suspicious,Malicious,Clean,85,25.16,YARA rule PE_Process_Injection_APIs: Executable imports several process-injection APIs (T1055)
+file,installer.zip,Suspicious,Clean,Clean,20,10.6,Archive contains executable/script files: setup.exe
+file,invoice_macro.docx,Malicious,Malicious,Clean,100,22.6,YARA rule Office_Macro_AutoExec_With_Execution: Auto-running Office macro that also launches commands or downloads (T1204.002)
+file,update.ps1,Malicious,Malicious,Malicious,100,3.58,Contains a URL listed in the threat feed: http://dropper-cdn.example/stage2.ps1 (malware_download)
+file,README_DECRYPT.txt,Malicious,Malicious,Clean,100,4.26,YARA rule Ransomware_Recovery_Inhibition: Commands that delete backups / disable recovery (MITRE ATT&CK T1490)
+file,known_bad.bin,Malicious,Malicious,Malicious,100,3.33,Hash matches threat feed: Synthetic.KnownBad.Demo (source: CN5010 synthetic dataset)
+file,eicar.com,Malicious,Malicious,Malicious,100,13.77,EICAR anti-virus test signature (harmless industry test file)
+url,https://www.google.com/search?q=cn5010,Clean,Clean,Clean,0,0.4,
+url,https://github.com/VirusTotal/yara,Clean,Clean,Clean,0,0.09,
+url,https://www.uel.ac.uk/,Clean,Clean,Clean,0,0.09,
+url,https://en.wikipedia.org/wiki/Phishing,Clean,Clean,Clean,0,0.07,
+url,https://docs.python.org/3/library/zipfile.html,Clean,Clean,Clean,0,0.07,
+url,https://accounts.google.com/signin,Clean,Clean,Clean,0,0.07,
+url,https://stackoverflow.com/questions/tagged/python,Clean,Clean,Clean,0,0.11,
+url,http://example.com/,Clean,Clean,Clean,5,0.08,Not encrypted (plain HTTP)
+url,https://news.bbc.co.uk/sport,Clean,Clean,Clean,0,0.08,
+url,https://www.paypal.com/eg/home,Clean,Clean,Clean,0,0.08,
+url,http://paypal-account-verify.example.xyz/login/secure,Suspicious,Suspicious,Clean,50,0.55,Brand name 'paypal' used on an unrelated domain (example.xyz)
+url,https://xn--pypal-4ve.com/signin/verify-account,Suspicious,Suspicious,Clean,30,0.17,Punycode (internationalised) host: possible look-alike/homograph domain
+url,https://login.microsoftonline.com.secure-session.top/auth?redirect=https://evil.example,Suspicious,Suspicious,Clean,65,0.16,Brand name 'microsoft' used on an unrelated domain (secure-session.top)
+url,https://drive-files-share.example/download/Q3_report.pdf.exe,Suspicious,Suspicious,Clean,35,0.13,Links directly to a risky file type ('Q3_report.pdf.exe')
+url,javascript:alert(document.cookie),Suspicious,Suspicious,Clean,45,0.03,Dangerous URL scheme 'javascript:' can run code
+url,https://bit.ly/3xYzAbC,Suspicious,Clean,Clean,15,0.13,URL shortener hides the final destination
+url,http://192.0.2.15:8080/office365/login.php,Malicious,Malicious,Clean,70,0.2,Uses a raw IP address instead of a domain name (private/internal address)
+url,https://www.paypal.com@203.0.113.5/account/update,Malicious,Malicious,Clean,85,0.18,Uses a raw IP address instead of a domain name (private/internal address)
+url,http://malware-drop.example/payload/invoice.exe,Malicious,Malicious,Malicious,100,0.18,Listed in offline threat feed (exact URL match): malware_download (source: CN5010 synthetic)
+url,http://198.51.100.23/bins/loader.sh,Malicious,Malicious,Malicious,100,0.13,Listed in offline threat feed (exact URL match): malware_download (source: CN5010 synthetic)
+url,http://c2-beacon.invalid/gate.php,Malicious,Malicious,Malicious,95,0.11,Listed in offline threat feed (host match): botnet_cc (source: CN5010 synthetic)
+url,https://secure-paypa1-login.test/webscr/verify,Malicious,Malicious,Malicious,100,0.11,Listed in offline threat feed (exact URL match): phishing (source: CN5010 synthetic)

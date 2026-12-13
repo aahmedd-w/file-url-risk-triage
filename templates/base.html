@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Triage Scanner{% endblock %} · File &amp; URL Risk Triage</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">🛡 File &amp; URL Risk Triage</a>
+  <nav>
+    <a href="{{ url_for('index') }}">Scan</a>
+    <a href="{{ url_for('history') }}">History</a>
+  </nav>
+  <div class="modes">
+    <span class="pill {{ 'on' if mode.online else 'off' }}">{{ 'Online intel' if mode.online else 'Offline mode' }}</span>
+    <span class="pill {{ 'on' if mode.yara else 'warn' }}" title="{{ mode.yara_note or '' }}">YARA {{ 'on' if mode.yara else 'off' }}</span>
+    {% if mode.follow_redirects %}<span class="pill warn">Redirect following ON</span>{% endif %}
+  </div>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Static analysis only: files are never executed and are deleted after scanning. URLs are analysed as text unless online mode is enabled.</footer>
+</body>
+</html>

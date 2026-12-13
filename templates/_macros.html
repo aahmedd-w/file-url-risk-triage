@@ -1,0 +1,24 @@
+{% macro badge(verdict) -%}
+<span class="badge {{ verdict|lower }}">{{ verdict }}</span>
+{%- endmacro %}
+
+{% macro scan_table(rows) -%}
+<table class="table">
+  <thead><tr><th>#</th><th>Time (UTC)</th><th>Type</th><th>Target</th><th>Score</th><th>Verdict</th><th>Main reason</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="{{ url_for('scan_detail', scan_id=r.id) }}">{{ r.id }}</a></td>
+      <td class="mono small">{{ r.created_at.replace('T', ' ')[:19] }}</td>
+      <td>{{ 'File' if r.kind == 'file' else 'URL' }}</td>
+      <td class="target"><a href="{{ url_for('scan_detail', scan_id=r.id) }}">{{ r.target }}</a></td>
+      <td class="num">{{ r.risk_score }}</td>
+      <td>{{ badge(r.verdict) }}</td>
+      <td class="small">{{ r.reasons[0] if r.reasons else 'No risk indicators' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="empty">No scans yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}

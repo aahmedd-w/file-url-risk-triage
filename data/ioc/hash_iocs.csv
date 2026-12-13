@@ -1,0 +1,4 @@
+# Offline hash IOC feed. Add rows from MalwareBazaar exports with tools/import_feeds.py
+sha256,md5,label,source
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f,44d88612fea8a8f36de82e1278abb02f,EICAR-Test-File,EICAR (public test file)
+a6f7f7e4d56282d4b58d386d765192ef4eea55408344008f901a7c20807c1227,06d30f4fd609d657d83e5ad683554b32,Synthetic.KnownBad.Demo,CN5010 synthetic dataset

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scan report #{{ scan.id }}: {{ scan.verdict }}</title>
+  <style>{{ css|safe }}</style>
+</head>
+<body class="report">
+<main>
+  <p class="muted small">File &amp; URL Risk Triage: exported report</p>
+  {% include "_scan_body.html" %}
+  <p class="muted small">Static analysis only. Verdicts are decision support for an analyst and may contain false positives or misses.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+instance/
+samples/
+.pytest_cache/
+.env
+.claude/
+*.zip
+~$*
